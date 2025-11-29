@@ -1,0 +1,46 @@
+// ====== MOBILE NAV TOGGLE ======
+const navToggle = document.querySelector(".nav__toggle");
+const navList = document.querySelector(".nav__list");
+
+if (navToggle && navList) {
+    navToggle.addEventListener("click", () => {
+        const isOpen = navToggle.classList.toggle("is-open");
+        navList.classList.toggle("nav__list--open");
+        document.body.classList.toggle("no-scroll", isOpen);
+
+        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    // Close menu when clicking a link (on mobile)
+    navList.querySelectorAll("a[href^='#']").forEach((link) => {
+        link.addEventListener("click", () => {
+            navToggle.classList.remove("is-open");
+            navList.classList.remove("nav__list--open");
+            document.body.classList.remove("no-scroll");
+            navToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+// ====== SMOOTH SCROLL (nice UX, optional) ======
+document.querySelectorAll("a[href^='#']").forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href");
+        if (!targetId || targetId === "#") return;
+
+        e.preventDefault();
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+
+        targetEl.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
+    });
+});
+
+// ====== FOOTER YEAR (small dynamic touch) ======
+const yearSpan = document.getElementById("year");
+if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+}
